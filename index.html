@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小日咖啡 Little Day Coffee｜桃園巷弄咖啡（作品集示範網站）</title>
+<meta name="description" content="小日咖啡：自家烘焙單品咖啡、手作甜點，巷子裡的安靜角落。（此為網頁作品集示範網站，店家為虛構）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E8; --paper:#FFFDF9; --bean:#3B2A20; --latte:#C8A27C;
+    --sage:#7E9180; --text:#2E2620; --muted:#7A6E64; --line:#E6DCCD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--text);background:var(--paper);line-height:1.75}
+  h1,h2,h3{font-family:"Noto Serif TC",serif;color:var(--bean);line-height:1.3}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,253,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-family:"Noto Serif TC",serif;font-weight:700;font-size:20px;color:var(--bean);text-decoration:none;display:flex;align-items:center;gap:8px}
+  .logo svg{width:26px;height:26px}
+  .links{display:flex;gap:26px;font-size:15px}
+  .links a{text-decoration:none;color:var(--muted)}
+  .links a:hover{color:var(--bean)}
+  .menu-btn{display:none;background:none;border:0;font-size:24px;color:var(--bean);cursor:pointer}
+
+  /* hero */
+  .hero{background:var(--cream);overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;min-height:520px;padding-top:40px;padding-bottom:40px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.12em;color:var(--sage);border:1px solid var(--sage);border-radius:99px;padding:3px 12px;margin-bottom:18px}
+  .hero h1{font-size:clamp(34px,5.2vw,56px);margin-bottom:16px}
+  .hero p{color:var(--muted);font-size:17px;max-width:420px;margin-bottom:28px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-dark{background:var(--bean);color:#fff}
+  .btn-line{background:#06C755;color:#fff}
+  .btn-ghost{border:1px solid var(--bean);color:var(--bean)}
+  .hero-art{position:relative;display:flex;justify-content:center}
+  .hero-art .circle{position:absolute;width:380px;height:380px;border-radius:50%;background:var(--latte);opacity:.25;top:50%;left:50%;transform:translate(-50%,-50%)}
+  .hero-art svg{position:relative;width:min(340px,80vw);height:auto}
+
+  /* sections */
+  section{padding:90px 0}
+  .head{text-align:center;margin-bottom:46px}
+  .head small{display:block;color:var(--sage);letter-spacing:.2em;font-size:13px;margin-bottom:6px}
+  .head h2{font-size:clamp(26px,3.4vw,36px)}
+
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .about-img{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,#D9C3A5,#8C6A4F);position:relative;overflow:hidden}
+  .about-img svg{position:absolute;inset:0;width:100%;height:100%}
+  .about h2{font-size:32px;margin-bottom:18px}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .stats{display:flex;gap:34px;margin-top:26px}
+  .stats b{display:block;font-family:"Noto Serif TC",serif;font-size:30px;color:var(--bean)}
+  .stats span{font-size:13px;color:var(--muted)}
+
+  .menu{background:var(--cream)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--paper);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .card .pic{height:170px;display:flex;align-items:center;justify-content:center}
+  .card .pic svg{width:90px;height:90px}
+  .card .body{padding:20px 22px 24px}
+  .card h3{font-size:19px;margin-bottom:6px;display:flex;justify-content:space-between}
+  .card h3 span{font-family:"Noto Sans TC";font-size:16px;color:var(--latte);font-weight:700}
+  .card p{font-size:14px;color:var(--muted)}
+
+  .gallery .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:14px}
+  .g{border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:14px}
+  .g::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.35))}
+  .g span{position:relative;z-index:1}
+  .g.big{grid-column:span 2;grid-row:span 2}
+  .g svg{position:absolute;inset:0;width:100%;height:100%}
+
+  .visit{background:var(--bean);color:#F1E7DA}
+  .visit .head h2{color:#fff}
+  .visit .wrap>.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .info{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px}
+  .info h3{color:#fff;font-size:18px;margin-bottom:10px}
+  .info p{font-size:15px;opacity:.85}
+  .contact{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px}
+  .visit .btn-ghost{border-color:#F1E7DA;color:#F1E7DA}
+
+  .hero-photo{position:relative;width:min(380px,80vw);aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 24px 24px;box-shadow:0 24px 50px rgba(59,42,32,.25)}
+  .about-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .pic{height:200px;background:#EADBC7}
+  .card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .g:hover img{transform:scale(1.05)}
+  .carousel{position:relative}
+  .menu .cards{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 8px}
+  .menu .cards::-webkit-scrollbar{display:none}
+  .menu .card{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start}
+  .arrow{position:absolute;top:100px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--paper);color:var(--bean);font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(59,42,32,.18);transition:opacity .2s,transform .2s}
+  .arrow:hover{transform:scale(1.08)}
+  .arrow.prev{left:-20px}.arrow.next{right:-20px}
+  .arrow:disabled{opacity:0;pointer-events:none}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+  .dots button{width:9px;height:9px;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:all .25s;padding:0}
+  .dots button.on{width:26px;background:var(--latte)}
+  footer{text-align:center;padding:30px 20px;font-size:13px;color:var(--muted);background:var(--cream)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:all .7s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  @media (max-width:820px){
+    .links{display:none;position:absolute;top:62px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .links a{padding:14px 22px;border-top:1px solid var(--line)}
+    .menu-btn{display:block}
+    .hero .wrap,.about .wrap{grid-template-columns:1fr}
+    .hero .wrap{text-align:center;padding-top:50px}
+    .hero p{margin-left:auto;margin-right:auto}
+    .btns{justify-content:center}
+    .hero-art .circle{width:280px;height:280px}
+    .visit .wrap>.cols{grid-template-columns:1fr}
+    .menu .card{flex-basis:82%}
+    .arrow{top:90px;width:40px;height:40px;font-size:26px}
+    .arrow.prev{left:-8px}.arrow.next{right:-8px}
+    .gallery .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+    section{padding:66px 0}
+    .about-img{aspect-ratio:4/3}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#3B2A20"/><path d="M10 13h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-5Z" fill="#F7F1E8"/><path d="M21 14.5h1.5a2 2 0 0 1 0 4H21" stroke="#F7F1E8" stroke-width="1.6"/><path d="M13 8.5c0 1.2 1.2 1.2 1.2 2.4M16.5 8.5c0 1.2 1.2 1.2 1.2 2.4" stroke="#C8A27C" stroke-width="1.3" stroke-linecap="round"/></svg>
+      小日咖啡
+    </a>
+    <div class="links" id="links">
+      <a href="#about">關於我們</a>
+      <a href="#menu">菜單</a>
+      <a href="#gallery">店內一隅</a>
+      <a href="#visit">來店資訊</a>
+    </div>
+    <button class="menu-btn" aria-label="選單" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="tag">SINCE 2021 · 自家烘焙</span>
+        <h1 id="slogan">巷子裡的<br>一杯好日子</h1>
+        <p id="heroText">每天早上親手烘豆、現做甜點。走進來，點一杯喜歡的咖啡，給自己一段慢下來的時間。</p>
+        <div class="btns">
+          <a class="btn btn-dark" href="#menu">看看菜單</a>
+          <a class="btn btn-line" href="#visit">LINE 訂位</a>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="circle"></div>
+        <img id="heroImg" class="hero-photo" alt="手沖咖啡" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&q=75">
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-img reveal"><img id="aboutImg" alt="店內吧台" src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=900&q=75"></div>
+      <div class="reveal">
+        <div class="head" style="text-align:left;margin-bottom:10px"><small>ABOUT US</small></div>
+        <h2>把每一天的小日子，<br>泡成一杯咖啡</h2>
+        <p id="aboutText">小日咖啡藏在桃園的老巷子裡。我們只有八個座位，從生豆挑選、烘焙到沖煮都自己來，希望每一杯都喝得到豆子原本的味道。甜點每天少量現做，賣完就沒有了。</p>
+        <div class="stats">
+          <div><b>12</b><span>款單品豆</span></div>
+          <div><b>8</b><span>個座位</span></div>
+          <div><b>每日</b><span>現做甜點</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="head reveal"><small>MENU</small><h2>今日推薦</h2></div>
+      <div class="carousel">
+        <button class="arrow prev" id="prevBtn" aria-label="上一個">‹</button>
+        <div class="cards" id="menuCards"></div>
+        <button class="arrow next" id="nextBtn" aria-label="下一個">›</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="head reveal"><small>GALLERY</small><h2>店內一隅</h2></div>
+      <div class="grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="head reveal"><small style="color:var(--latte)">VISIT US</small><h2>來店資訊</h2></div>
+      <div class="cols">
+        <div class="info reveal"><h3>📍 地址</h3><p id="addr">桃園市 ○○區 ○○路 ○巷 ○號（示範地址）</p></div>
+        <div class="info reveal"><h3>🕘 營業時間</h3><p id="hours">週二至週日 10:00–18:00／週一公休</p></div>
+        <div class="info reveal"><h3>☕ 訂位與外帶</h3><p id="booking">座位少，建議先用 LINE 訂位。外帶豆子可預訂。</p></div>
+      </div>
+      <div class="contact reveal">
+        <a class="btn btn-line" id="lineBtn" href="#">💬 加入 LINE 好友</a>
+        <a class="btn btn-ghost" id="mailBtn" href="#">✉️ 寄 Email 給我們</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 小日咖啡 Little Day Coffee<br>
+  本網站為網頁設計作品集示範，店家、地址與價格皆為虛構；照片來自 Unsplash。<br>網站內容由 Google 試算表管理，店家可自行修改。網站製作：Reid
+</footer>
+
+<script>
+  // ★ 店家內容來源：Google 試算表（改試算表，網站自動更新）
+  const SHEET_ID = '10ARz3kCj3VYCIKTTfQzEnv5PIpt29jEkwuSVoxAlJXQ';
+  const FALLBACK = `區塊,項目,內容,價格,圖片網址
+設定,店名,小日咖啡,,
+設定,標語,巷子裡的一杯好日子,,
+設定,首頁介紹,每天早上親手烘豆、現做甜點。走進來，點一杯喜歡的咖啡，給自己一段慢下來的時間。,,https://images.unsplash.com/photo-1442512595331-e89e73853f31
+設定,關於我們,小日咖啡藏在桃園的老巷子裡。我們只有八個座位，從生豆挑選、烘焙到沖煮都自己來，希望每一杯都喝得到豆子原本的味道。甜點每天少量現做，賣完就沒有了。,,https://images.unsplash.com/photo-1453614512568-c4024d13c247
+設定,地址,桃園市 ○○區 ○○路 ○巷 ○號（示範地址）,,
+設定,營業時間,週二至週日 10:00–18:00／週一公休,,
+設定,訂位說明,座位少，建議先用 LINE 訂位。外帶豆子可預訂。,,
+菜單,手沖單品,衣索比亞、哥倫比亞等 12 款單品，依喜好推薦。,$160 起,https://images.unsplash.com/photo-1541469406036-71229832e06e
+菜單,燕麥拿鐵,使用燕麥奶，口感滑順，乳糖不耐也能喝。,$150,https://images.unsplash.com/photo-1514066558159-fc8c737ef259
+菜單,莓果乳酪蛋糕,每日限量 10 份，濃郁乳酪配上酸甜莓果醬。,$130,https://images.unsplash.com/photo-1676300185983-d5f242babe34
+菜單,經典拿鐵,自家配方豆加上綿密奶泡，每杯都有手拉拉花。,$140,https://images.unsplash.com/photo-1512568400610-62da28bc8a13
+菜單,冰咖啡歐蕾,冷萃咖啡慢慢倒進鮮奶，喝得到層次感。,$150,https://images.unsplash.com/photo-1461023058943-07fcbe16d735
+菜單,奶油可頌,法國奶油手工折疊，外酥內軟，每天早上出爐。,$75,https://images.unsplash.com/photo-1681218079567-35aef7c8e7e4
+照片,午後的窗邊座位,,,https://images.unsplash.com/photo-1567880905822-56f8e06fe630
+照片,綠意角落,,,https://images.unsplash.com/photo-1666019077186-2497e35531d4
+照片,每日烘豆,,,https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb
+照片,咖啡與豆子,,,https://images.unsplash.com/photo-1497935586351-b67a49e012bf
+照片,安靜的座位區,,,https://images.unsplash.com/photo-1565650839149-2c48a094196c
+`;
+
+  function parseCSV(t){const rows=[];let r=[],f='',q=false;
+    for(let i=0;i<t.length;i++){const c=t[i];
+      if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+      else if(c=='"')q=true; else if(c==','){r.push(f);f=''}
+      else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}
+      else f+=c}
+    if(f||r.length){r.push(f);rows.push(r)} return rows}
+  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const img=(u,w)=>u?(u.includes('images.unsplash.com')?u.split('?')[0]+`?w=${w}&q=75&auto=format`:u):'';
+
+  function render(csv){
+    const rows=parseCSV(csv).slice(1).filter(r=>r[0]);
+    const set={},menu=[],photos=[];
+    rows.forEach(([sec,item,content,price,url])=>{
+      sec=(sec||'').trim();
+      if(sec==='設定')set[item.trim()]={c:content,u:url};
+      if(sec==='菜單')menu.push({item,content,price,url});
+      if(sec==='照片')photos.push({item,url});
+    });
+    const S=k=>set[k]&&set[k].c;
+    if(S('店名')){document.querySelectorAll('.logo').forEach(e=>e.lastChild.textContent=' '+S('店名'));document.title=S('店名')+'｜作品集示範網站'}
+    if(S('標語'))document.getElementById('slogan').textContent=S('標語');
+    if(S('首頁介紹'))document.getElementById('heroText').textContent=S('首頁介紹');
+    if(set['首頁介紹']&&set['首頁介紹'].u)document.getElementById('heroImg').src=img(set['首頁介紹'].u,900);
+    if(S('關於我們'))document.getElementById('aboutText').textContent=S('關於我們');
+    if(set['關於我們']&&set['關於我們'].u)document.getElementById('aboutImg').src=img(set['關於我們'].u,900);
+    ['地址:addr','營業時間:hours','訂位說明:booking'].forEach(p=>{const[k,id]=p.split(':');if(S(k))document.getElementById(id).textContent=S(k)});
+    const line=S('LINE連結'),mail=S('Email');
+    const lb=document.getElementById('lineBtn'),mb=document.getElementById('mailBtn');
+    if(line){lb.href=line;lb.target='_blank';lb.onclick=null}else lb.onclick=e=>{e.preventDefault();alert('示範網站：在試算表填入 LINE 連結後，這個按鈕就會連到店家的 LINE')};
+    if(mail){mb.href='mailto:'+mail;mb.onclick=null}else mb.onclick=e=>{e.preventDefault();alert('示範網站：在試算表填入 Email 後，這個按鈕就會開啟寄信')};
+    document.getElementById('menuCards').innerHTML=menu.map(m=>`<div class="card reveal show"><div class="pic">${m.url?`<img loading="lazy" onerror="this.remove()" src="${esc(img(m.url,700))}" alt="${esc(m.item)}">`:''}</div><div class="body"><h3>${esc(m.item)} <span>${esc(m.price)}</span></h3><p>${esc(m.content)}</p></div></div>`).join('');
+    document.getElementById('galleryGrid').innerHTML=photos.map((p,i)=>`<div class="g reveal show${i===0?' big':''}"><img loading="lazy" onerror="this.remove()" src="${esc(img(p.url,i===0?1000:600))}" alt="${esc(p.item)}"><span>${esc(p.item)}</span></div>`).join('');
+  }
+
+  // 菜單左右滑動
+  const track=document.getElementById('menuCards'),prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn'),dots=document.getElementById('dots');
+  const cardW=()=>{const c=track.firstElementChild;return c?c.offsetWidth+22:track.clientWidth};
+  const pageW=()=>cardW()*Math.max(1,Math.floor((track.clientWidth+22)/cardW()));
+  const pages=()=>Math.max(1,Math.ceil((track.scrollWidth-track.clientWidth-4)/pageW())+1);
+  function updateNav(){
+    const max=track.scrollWidth-track.clientWidth-4;
+    prev.disabled=track.scrollLeft<=4; next.disabled=track.scrollLeft>=max;
+    const n=pages(),cur=Math.round(track.scrollLeft/pageW());
+    if(dots.children.length!==n){dots.innerHTML=Array.from({length:n},(_,i)=>`<button aria-label="第${i+1}頁"></button>`).join('');[...dots.children].forEach((b,i)=>b.onclick=()=>track.scrollTo({left:i*pageW()}))}
+    const atEnd=track.scrollLeft>=track.scrollWidth-track.clientWidth-4;[...dots.children].forEach((b,i)=>b.classList.toggle('on',i===(atEnd?n-1:Math.min(cur,n-1))));
+    dots.style.display=n>1?'flex':'none';
+  }
+  prev.onclick=()=>track.scrollBy({left:-pageW()});
+  next.onclick=()=>track.scrollBy({left:pageW()});
+  track.addEventListener('scroll',()=>requestAnimationFrame(updateNav));
+  window.addEventListener('resize',updateNav);
+  new MutationObserver(updateNav).observe(track,{childList:true});
+
+  render(FALLBACK); // 先用內建內容，網路慢也不會空白
+  fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&_=${Date.now()}`)
+    .then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(t.startsWith('"區塊"')||t.startsWith('區塊'))render(t)}).catch(()=>{});
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => document.getElementById('links').classList.remove('open')));
+</script>
+</body>
+</html>
